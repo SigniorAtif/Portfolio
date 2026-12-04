@@ -45,6 +45,15 @@ html {
   color-scheme: dark;
 }
 
+/* lenis.css clips <html> while Lenis is stopped, which takes the scrollbar
+   away during a scroll lock. The page then widens by the scrollbar's width,
+   ScrollTrigger measures its pins at that width, and when the scrollbar comes
+   back nothing measures again: the reel's pin stays too wide and the page
+   scrolls sideways. scrollLock already holds the page still on its own. */
+html.lenis.lenis-stopped:not(.lenis-autoToggle) {
+  overflow: visible;
+}
+
 body {
   background: var(--ground);
   color: var(--ink);
